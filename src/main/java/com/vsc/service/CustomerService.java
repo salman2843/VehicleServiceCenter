@@ -91,7 +91,7 @@ public class CustomerService {
             throw new ValidationException("customer", "No customer details were supplied.");
         }
         customer.setName(InputValidator.trim(customer.getName()));
-        customer.setPhone(InputValidator.trim(customer.getPhone()));
+        customer.setPhone(InputValidator.normalizePhone(customer.getPhone()));
         customer.setEmail(InputValidator.trim(customer.getEmail()));
         customer.setAddress(InputValidator.trim(customer.getAddress()));
 
@@ -99,7 +99,7 @@ public class CustomerService {
             throw new ValidationException("name", "Name must be 2 to 80 characters.");
         }
         if (!InputValidator.isValidPhone(customer.getPhone())) {
-            throw new ValidationException("phone", "Phone must contain 7 to 15 digits.");
+            throw new ValidationException("phone", "Phone must be a 10-digit mobile number.");
         }
         if (customer.getEmail() != null && !customer.getEmail().isEmpty()
                 && !InputValidator.isValidEmail(customer.getEmail())) {

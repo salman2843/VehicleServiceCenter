@@ -21,12 +21,27 @@ public final class InputValidator {
         return name.trim().length() >= 2 && name.trim().length() <= 80;
     }
 
+    /**
+     * Strips spaces, punctuation and the +91 country code so every Indian
+     * mobile number is compared and stored as its 10-digit national form.
+     */
+    public static String normalizePhone(String phone) {
+        if (phone == null) {
+            return null;
+        }
+        String digits = phone.replaceAll("[^0-9]", "");
+        if (digits.length() == 12 && digits.startsWith("91")) {
+            return digits.substring(2);
+        }
+        return digits;
+    }
+
+    /** Valid phones are exactly 10 digits after the optional +91 is removed. */
     public static boolean isValidPhone(String phone) {
         if (isBlank(phone)) {
             return false;
         }
-        String digits = phone.replaceAll("[^0-9]", "");
-        return digits.length() >= 7 && digits.length() <= 15;
+        return normalizePhone(phone).length() == 10;
     }
 
     public static boolean isValidRegistrationNo(String regNo) {

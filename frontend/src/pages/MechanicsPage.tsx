@@ -14,13 +14,26 @@ import {
   Input,
   LoadingBlock,
   PageHeader,
+  PhoneInput,
   SearchBox,
+  Select,
   rowClass,
   tdClass,
   thClass,
 } from '../components/ui'
+import { formatPhone } from '../format'
 import { errorMessage, useApi, useDebounced } from '../hooks'
 import type { Mechanic, MechanicInput } from '../types'
+
+/** Specialisations offered in the mechanic form dropdown. */
+const SPECIALIZATIONS = [
+  'Engine and transmission',
+  'Electrical',
+  'Bodywork and painting',
+  'Brakes and suspension',
+  'AC and cooling',
+  'General service',
+]
 
 function MechanicFormModal({
   open,
@@ -60,7 +73,12 @@ function MechanicFormModal({
     event.preventDefault()
     setSaving(true)
     setError(null)
-    const input: MechanicInput = { name, phone, specialization, active }
+    const input: MechanicInput = {
+      name,
+      phone: phone ? `+91${phone}` : '',
+      specialization,
+      active,
+    }
     try {
       if (mechanic) {
         await api.mechanics.update(mechanic.id, input)
@@ -75,6 +93,12 @@ function MechanicFormModal({
       setSaving(false)
     }
   }
+
+  // Keep a legacy saved value selectable so editing never silently changes it.
+  const specializationOptions =
+    specialization && !SPECIALIZATIONS.includes(specialization)
+      ? [specialization, ...SPECIALIZATIONS]
+      : SPECIALIZATIONS
 
   return (
     <Modal
@@ -105,21 +129,27 @@ function MechanicFormModal({
               required
             />
           </Field>
-          <Field label="Phone" hint="Optional, 7 to 15 digits.">
-            <Input
+          <Field label="Phone" required>
+            <PhoneInput
               value={phone}
-              onChange={(event) => setPhone(event.target.value)}
-              placeholder="+91 90000 00000"
-              className="font-mono"
+              onChange={setPhone}
+              placeholder="90000 00000"
+              required
             />
           </Field>
         </div>
-        <Field label="Specialization" hint="Optional, e.g. engine, electrical, bodywork.">
-          <Input
+        <Field label="Specialization">
+          <Select
             value={specialization}
             onChange={(event) => setSpecialization(event.target.value)}
-            placeholder="Engine and transmission"
-          />
+          >
+            <option value="">Choose a specialization</option>
+            {specializationOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </Select>
         </Field>
         <label className="flex items-center gap-2.5 text-[13px] text-ink">
           <input
@@ -231,7 +261,7 @@ export default function MechanicsPage() {
                   <tr key={mechanic.id} className={rowClass}>
                     <td className={`${tdClass} font-medium`}>{mechanic.name}</td>
                     <td className={`${tdClass} font-mono text-[12.5px] text-ink-soft`}>
-                      {mechanic.phone || '—'}
+                      {mechanic.phone ? formatPhone(mechanic.phone) : '—'}
                     </td>
                     <td className={`${tdClass} text-ink-soft`}>
                       {mechanic.specialization || '—'}

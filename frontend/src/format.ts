@@ -81,6 +81,21 @@ export function vehicleLabel(vehicle: {
   return `${vehicle.make} ${vehicle.modelName}`
 }
 
+/** Strips the +91 country code and every non-digit, then keeps at most 10 digits. */
+export function phoneDigits(value: string | null | undefined): string {
+  const digits = (value ?? '').replace(/[^0-9]/g, '')
+  const national = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits
+  return national.slice(0, 10)
+}
+
+/** Display form "+91 98765 43210"; non-10-digit legacy values are shown as stored. */
+export function formatPhone(value: string | null | undefined): string {
+  if (!value) return ''
+  const digits = phoneDigits(value)
+  if (digits.length !== 10) return value
+  return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`
+}
+
 export function statusLabel(status: string): string {
   switch (status) {
     case 'RECEIVED':

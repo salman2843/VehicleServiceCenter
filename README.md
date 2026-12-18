@@ -17,8 +17,10 @@ member can explain it.
 
 ## Current status
 
-**Version 1.1.0 — complete application, new interface.** React UI, Java HTTP
-API, MySQL storage, 30 passing tests.
+**Version 1.1.2 — complete application, new interface.** React UI, Java HTTP
+API, MySQL storage, 31 passing tests. Phone fields are fixed `+91` with 10
+digits only and mandatory for customers and mechanics; mechanics pick a
+specialization from a dropdown; the catalogue has 14 services and 15 spare parts.
 
 | Area | State |
 | --- | --- |
@@ -30,7 +32,7 @@ API, MySQL storage, 30 passing tests.
 | Database | **Done and executed** — `database/schema.sql` created all 10 tables on MySQL 8.4.13 |
 | DAO layer | **Done** — 10 DAO classes, `PreparedStatement` only |
 | Service layer | **Done** — customers, vehicles, mechanics, catalogue, inventory, job cards, billing |
-| Tests | **30 passing** (`mvn test`), including an end-to-end run against MySQL |
+| Tests | **31 passing** (`mvn test`), including an end-to-end run against MySQL |
 
 ## Requirements
 
@@ -197,6 +199,12 @@ List endpoints accept `?q=` where it makes sense (`customers`, `vehicles`,
   `PAID` (`BillingService.deriveStatus`).
 - An invoice needs a `COMPLETED` job, one invoice per job, and a `DELIVERED` job
   cannot be edited any more.
+- **Phone** fields show a fixed `+91` prefix and accept 10 digits only
+  (`PhoneInput` in `components/ui.tsx`); the backend validates exactly 10 digits
+  and stores the national 10-digit form (`InputValidator.normalizePhone`).
+  Phone is mandatory for both customers and mechanics.
+- **Mechanic specialization** is picked from a fixed dropdown
+  (`SPECIALIZATIONS` in `MechanicsPage.tsx`).
 
 ## Database design
 

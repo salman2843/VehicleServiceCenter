@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api } from '../api'
+import { formatPhone } from '../format'
 import { errorMessage } from '../hooks'
 import type { Customer, Vehicle, VehicleType } from '../types'
 import { Icon } from './Icons'
@@ -109,7 +110,7 @@ export function VehicleFormModal({
             </option>
             {customers.map((customer) => (
               <option key={customer.id} value={customer.id}>
-                {customer.name} · {customer.phone}
+                {customer.name} · {formatPhone(customer.phone)}
               </option>
             ))}
           </Select>

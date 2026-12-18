@@ -5,7 +5,7 @@ import type {
   SelectHTMLAttributes,
   TextareaHTMLAttributes,
 } from 'react'
-import { statusLabel } from '../format'
+import { phoneDigits, statusLabel } from '../format'
 import { Icon, type IconName } from './Icons'
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
@@ -202,6 +202,43 @@ export const inputClass =
 
 export function Input({ className = '', ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={`${inputClass} ${className}`} {...props} />
+}
+
+/**
+ * Indian mobile number field: a fixed +91 prefix and room for 10 digits only.
+ * Non-digits are dropped as they are typed or pasted; the value it emits is
+ * the bare 10-digit national number, and callers add "+91" when submitting.
+ */
+export function PhoneInput({
+  value,
+  onChange,
+  className = '',
+  ...props
+}: Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'type'> & {
+  value: string
+  onChange: (value: string) => void
+}) {
+  const digits = phoneDigits(value)
+  return (
+    <div className={`relative ${className}`}>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 font-mono text-[13px] text-ink-soft"
+      >
+        +91
+      </span>
+      <input
+        type="tel"
+        inputMode="numeric"
+        autoComplete="tel-national"
+        pattern="[0-9]{10}"
+        value={digits}
+        onChange={(event) => onChange(phoneDigits(event.target.value))}
+        className={`${inputClass} pl-10 font-mono`}
+        {...props}
+      />
+    </div>
+  )
 }
 
 export function Select({

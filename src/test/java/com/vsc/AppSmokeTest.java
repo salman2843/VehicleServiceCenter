@@ -75,6 +75,10 @@ class AppSmokeTest {
         assertTrue(InputValidator.isValidName("Asha Rao"));
         assertFalse(InputValidator.isValidPhone("12"));
         assertTrue(InputValidator.isValidPhone("+91 98765 43210"));
+        assertTrue(InputValidator.isValidPhone("9876543210"));
+        assertFalse(InputValidator.isValidPhone("987654321"));
+        assertFalse(InputValidator.isValidPhone("98765432101"));
+        assertEquals("9876543210", InputValidator.normalizePhone("+91 98765 43210"));
         assertFalse(InputValidator.isValidRegistrationNo("AB"));
     }
 

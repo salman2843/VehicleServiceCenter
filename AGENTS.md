@@ -11,11 +11,13 @@ backend exposes a JSON HTTP API over the existing service/DAO layers and MySQL.
 
 This is an MCA Java / OOP project. Code must stay readable and explainable, because everyone working on it has to be able to understand and present it.
 
-## 1.1 Current state of the project (last updated: 2026-11-22)
+## 1.1 Current state of the project (last updated: 2026-12-19)
 
-Version **1.1.0** — *Complete application with the redesigned interface*. Read
-this table before planning any change; it says what already exists, so an agent
-does not rebuild or overwrite it.
+Version **1.1.2** — *Complete application with the redesigned interface* (phone
+fields fixed `+91` / 10 digits and mandatory for mechanics too, specialization
+dropdown, catalogue of 14 services and 15 spare parts). Read this table before
+planning any change; it says what already exists, so an agent does not rebuild
+or overwrite it.
 
 | Area | State | Where |
 | ---- | ----- | ----- |
@@ -32,7 +34,7 @@ does not rebuild or overwrite it.
 | `dao` package | done | 10 DAOs: `CustomerDao`, `VehicleDao`, `MechanicDao`, `ServiceItemDao`, `SparePartDao`, `JobCardDao`, `JobServiceDao`, `JobPartDao`, `InvoiceDao`, `PaymentDao` |
 | `service` package | done | `CustomerService`, `VehicleService`, `MechanicService`, `ServiceCatalogService`, `InventoryService`, `JobCardService`, `BillingService` |
 | `pom.xml` | `mysql-connector-j` 9.7.0 and `exec-maven-plugin` 3.5.0 | `mvn exec:java` starts the API |
-| Tests | **30 passing** | `AppSmokeTest`, `JobStatusTest`, `BillingCalculationTest`, `StockRuleTest`, `ServiceValidationTest`, `dao.WorkflowIntegrationTest` |
+| Tests | **31 passing** | `AppSmokeTest`, `JobStatusTest`, `BillingCalculationTest`, `StockRuleTest`, `ServiceValidationTest`, `dao.WorkflowIntegrationTest` |
 
 Known environment facts on this machine:
 
@@ -191,6 +193,7 @@ Rules:
 - Stock cannot go negative. If requested quantity exceeds stock, throw `InsufficientStockException`.
 - Show a low-stock warning when `stock_qty <= reorder_level`.
 - Invoice: labor total + parts total = subtotal; subtotal − discount (+ tax if configured) = total.
+- Phone: fixed `+91` prefix, digits only, exactly 10 digits, mandatory for customers and mechanics; stored as the 10-digit national number (example catalogue: 14 services, 15 spare parts in `sample_data.sql`).
 - Payment status is derived from payments: `UNPAID`, `PARTIALLY_PAID`, `PAID`.
 - Payment methods: `CASH`, `UPI`, `CARD`.
 - A job should be `COMPLETED` before an invoice is generated, and `DELIVERED` only after the vehicle is handed over.
@@ -257,7 +260,7 @@ the terminal if `mvn` is not found). `mvn exec:java` uses the
 `frontend/dist` is git-ignored: run `npm run build` before relying on
 the single-port mode.
 
-`mvn test` runs 30 tests. `dao.WorkflowIntegrationTest` needs MySQL;
+`mvn test` runs 31 tests. `dao.WorkflowIntegrationTest` needs MySQL;
 without a reachable server it is **skipped** (JUnit assumption), not failed, so
 the suite still passes on a teammate's machine.
 

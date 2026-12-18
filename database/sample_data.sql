@@ -55,7 +55,16 @@ INSERT INTO services (id, name, details, base_price) VALUES
     (2, 'Oil change',             'Engine oil and filter change',               450.00),
     (3, 'Wheel alignment',        'Front and rear alignment',                   600.00),
     (4, 'Brake pad replacement',  'Front brake pads, includes labour',          700.00),
-    (5, 'AC service',             'Gas top-up and cooling check',              1200.00);
+    (5, 'AC service',             'Gas top-up and cooling check',              1200.00),
+    (6, 'Engine tune-up',         'Fuel system tuning and idle adjustment',    1500.00),
+    (7, 'Clutch plate replacement', 'Clutch plate and pressure plate, includes labour', 2200.00),
+    (8, 'Battery check and replacement', 'Battery load test and terminal cleaning',  300.00),
+    (9, 'Tyre replacement',       'Tyre mounting, balancing and valve check',    400.00),
+    (10, 'Wheel balancing',       'All four wheels, weights included',           500.00),
+    (11, 'Chain lubrication and adjustment', 'Motorcycle chain clean, lube and tension', 250.00),
+    (12, 'Coolant flush',         'Radiator drain, flush and coolant refill',    800.00),
+    (13, 'Car wash and detailing', 'Exterior wash, interior vacuum and polish',  600.00),
+    (14, 'Headlight and electrical check', 'Headlight, indicators and wiring inspection', 350.00);
 
 -- ---------------------------------------------------------------------
 -- spare parts (AIR-004 is low, CHN-005 is out of stock)
@@ -65,7 +74,17 @@ INSERT INTO spare_parts (id, part_number, name, unit_price, stock_qty, reorder_l
     (2, 'BRK-002', 'Brake pad set',       450.00, 11, 4),
     (3, 'SPK-003', 'Spark plug',          180.00, 30, 10),
     (4, 'AIR-004', 'Air filter',          320.00,  6, 6),
-    (5, 'CHN-005', 'Chain lubricant',     150.00,  0, 3);
+    (5, 'CHN-005', 'Chain lubricant',     150.00,  0, 3),
+    (6, 'OIL-006', 'Engine oil 10W-40 (1 L)', 480.00, 24, 8),
+    (7, 'OIL-007', 'Engine oil 5W-30 synthetic (1 L)', 850.00, 12, 4),
+    (8, 'CLT-008', 'Coolant (1 L)',       280.00, 15, 5),
+    (9, 'BRF-009', 'Brake fluid (500 ml)', 220.00, 10, 4),
+    (10, 'WPR-010', 'Wiper blade set',    380.00,  8, 3),
+    (11, 'BAT-011', 'Battery 12V 35Ah',  3800.00,  4, 2),
+    (12, 'TYR-012', 'Tyre 165/80 R14',   2900.00,  6, 2),
+    (13, 'SPR-013', 'Chain sprocket kit', 1250.00, 5, 2),
+    (14, 'CLP-014', 'Clutch plate kit',  1650.00,  3, 1),
+    (15, 'BLB-015', 'Headlight bulb H4',  190.00, 20, 6);
 
 -- ---------------------------------------------------------------------
 -- job cards in every status, so each screen has something to show

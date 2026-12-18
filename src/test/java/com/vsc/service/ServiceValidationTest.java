@@ -68,6 +68,17 @@ class ServiceValidationTest {
     }
 
     @Test
+    void mechanicPhoneIsRequiredAndMustBeTenDigits() {
+        ValidationException error = assertThrows(ValidationException.class,
+                () -> new MechanicService().add(new Mechanic("Ravi Kumar", null, "Engine")));
+        assertEquals("phone", error.getField());
+
+        error = assertThrows(ValidationException.class,
+                () -> new MechanicService().add(new Mechanic("Ravi Kumar", "12345", "Engine")));
+        assertEquals("phone", error.getField());
+    }
+
+    @Test
     void emailHelperAcceptsNormalAddressesOnly() {
         assertTrue(InputValidator.isValidEmail("asha@example.com"));
         assertFalse(InputValidator.isValidEmail("asha(at)example.com"));

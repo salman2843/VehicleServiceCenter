@@ -87,7 +87,8 @@ class WorkflowIntegrationTest {
             assertEquals(1, vehicleService.listByCustomer(customerId).size());
 
             // 2. workshop master data used by the job
-            Mechanic mechanic = mechanicService.add(new Mechanic("Ravi " + suffix, "98765" + suffix, "Engine"));
+            Mechanic mechanic = mechanicService.add(new Mechanic("Ravi " + suffix,
+                    "98765" + run.substring(run.length() - 5), "Engine"));
             mechanicId = mechanic.getId();
             assertTrue(mechanic.isActive());
 

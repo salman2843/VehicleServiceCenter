@@ -22,7 +22,7 @@ import {
   tdClass,
   thClass,
 } from '../components/ui'
-import { formatDate, formatDateTime, money, statusLabel } from '../format'
+import { formatDate, formatDateTime, formatPhone, money, statusLabel } from '../format'
 import { errorMessage, useApi } from '../hooks'
 import type { JobDetail, JobStatus } from '../types'
 
@@ -176,7 +176,7 @@ export default function JobDetailPage() {
         description={
           <>
             {data.customerName ?? 'Unknown customer'}
-            {data.customerPhone ? ` · ${data.customerPhone}` : ''} · Received{' '}
+            {data.customerPhone ? ` · ${formatPhone(data.customerPhone)}` : ''} · Received{' '}
             {formatDate(data.receivedOn)}
           </>
         }

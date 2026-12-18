@@ -67,15 +67,17 @@ public class MechanicService {
             throw new ValidationException("mechanic", "No mechanic details were supplied.");
         }
         mechanic.setName(InputValidator.trim(mechanic.getName()));
-        mechanic.setPhone(InputValidator.trim(mechanic.getPhone()));
+        mechanic.setPhone(InputValidator.normalizePhone(mechanic.getPhone()));
         mechanic.setSpecialization(InputValidator.trim(mechanic.getSpecialization()));
 
         if (!InputValidator.isValidName(mechanic.getName())) {
             throw new ValidationException("name", "Name must be 2 to 80 characters.");
         }
-        if (mechanic.getPhone() != null && !mechanic.getPhone().isEmpty()
-                && !InputValidator.isValidPhone(mechanic.getPhone())) {
-            throw new ValidationException("phone", "Phone must contain 7 to 15 digits.");
+        if (InputValidator.isBlank(mechanic.getPhone())) {
+            throw new ValidationException("phone", "Phone is required.");
+        }
+        if (!InputValidator.isValidPhone(mechanic.getPhone())) {
+            throw new ValidationException("phone", "Phone must be a 10-digit mobile number.");
         }
         if (mechanic.getSpecialization() != null && mechanic.getSpecialization().length() > 80) {
             throw new ValidationException("specialization", "Specialization is too long (max 80).");

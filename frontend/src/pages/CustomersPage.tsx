@@ -15,6 +15,7 @@ import {
   Input,
   LoadingBlock,
   PageHeader,
+  PhoneInput,
   SearchBox,
   Textarea,
   rowClass,
@@ -22,7 +23,7 @@ import {
   thClass,
 } from '../components/ui'
 import { VehicleFormModal } from '../components/VehicleForm'
-import { formatDate } from '../format'
+import { formatDate, formatPhone } from '../format'
 import { errorMessage, useApi, useDebounced } from '../hooks'
 import type { Customer, CustomerDetail } from '../types'
 
@@ -65,7 +66,7 @@ function CustomerFormModal({
     setSaving(true)
     setError(null)
     try {
-      const input = { name, phone, email, address }
+      const input = { name, phone: phone ? `+91${phone}` : '', email, address }
       if (customer) {
         await api.customers.update(customer.id, input)
       } else {
@@ -113,12 +114,11 @@ function CustomerFormModal({
               required
             />
           </Field>
-          <Field label="Phone" required hint="7 to 15 digits">
-            <Input
+          <Field label="Phone" required>
+            <PhoneInput
               value={phone}
-              onChange={(event) => setPhone(event.target.value)}
-              placeholder="+91 98765 43210"
-              className="font-mono"
+              onChange={setPhone}
+              placeholder="98765 43210"
               required
             />
           </Field>
@@ -251,7 +251,9 @@ export default function CustomersPage() {
                         #{customer.id}
                       </span>
                     </td>
-                    <td className={`${tdClass} font-mono text-[12.5px]`}>{customer.phone}</td>
+                    <td className={`${tdClass} font-mono text-[12.5px]`}>
+                      {formatPhone(customer.phone)}
+                    </td>
                     <td className={`${tdClass} text-ink-soft`}>{customer.email || '—'}</td>
                     <td className={tdClass}>
                       <span className="tnum font-mono text-[12.5px]">{customer.vehicleCount}</span>
@@ -300,7 +302,7 @@ export default function CustomersPage() {
           <div className="space-y-6">
             <Facts
               items={[
-                { label: 'Phone', value: <span className="font-mono">{detail.data.phone}</span> },
+                { label: 'Phone', value: <span className="font-mono">{formatPhone(detail.data.phone)}</span> },
                 { label: 'E-mail', value: detail.data.email || '—' },
                 { label: 'Address', value: detail.data.address || '—' },
                 { label: 'Customer since', value: formatDate(detail.data.createdOn) },
